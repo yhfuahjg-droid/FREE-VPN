@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VIP V2Box Metfone - ថ្ងៃមិនកំណត់</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0d10;
+      --card-bg: #14171d;
+      --card-border: #222732;
+      --accent-orange: #ff7a00;
+      --accent-orange-glow: rgba(255, 122, 0, 0.25);
+      --accent-green: #10b981;
+      --metfone-red: #e60000;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      padding-bottom: 90px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .header-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff7a00, #ff3d00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+      box-shadow: 0 4px 15px var(--accent-orange-glow);
+    }
+
+    .brand-info h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--accent-green);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-green);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: #1e222b;
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 .card {
+      margin-bottom: 0;
+    }
+
+    .label-sm {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .clock-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .sub-val {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .ip-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      word-break: break-all;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .badge-green {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .usage-box {
+      background: #1a1e26;
+      border-radius: 14px;
+      padding: 10px;
+      border: 1px solid #262b36;
+    }
+
+    .usage-box .u-title {
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .usage-box .u-num {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .usage-box .u-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge-orange {
+      background: rgba(255, 122, 0, 0.15);
+      color: var(--accent-orange);
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .unlimited-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .unlimited-big {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #232834;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff7a00, #10b981);
+      border-radius: 99px;
+    }
+
+    .server-box {
+      background: linear-gradient(145deg, #1f1416, #161920);
+      border: 1px solid rgba(230, 0, 0, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mf-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mf-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--metfone-red);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(230, 0, 0, 0.35);
+    }
+
+    .mf-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .mf-info p {
+      font-size: 12px;
+      color: #fca5a5;
+      margin-top: 2px;
+    }
+
+    .mf-tag {
+      background: rgba(230, 0, 0, 0.2);
+      color: #ff6b6b;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .btn-v2box {
+      width: 100%;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border: none;
+      border-radius: 18px;
+      padding: 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+      transition: transform 0.15s;
+    }
+
+    .btn-v2box:active {
+      transform: scale(0.98);
+    }
+
+    .v2-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .v2-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      background: #1b2029;
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:active {
+      background: #252b38;
+    }
+
+    .speed-card {
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    .gauge-circle {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 8px solid #222733;
+      border-top-color: var(--accent-orange);
+      border-right-color: var(--accent-orange);
+      margin: 16px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 25px rgba(255, 122, 0, 0.12);
+    }
+
+    .play-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 0 20px var(--accent-orange-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speed-val {
+      font-size: 32px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 448px;
+      background: rgba(20, 23, 29, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 0;
+      cursor: pointer;
+      border-radius: 14px;
+    }
+
+    .nav-item.active {
+      color: var(--accent-orange);
+      background: rgba(255, 122, 0, 0.12);
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: var(--accent-green);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.3s ease;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">បានចម្លង VLESS Link ជោគជ័យ!</div>
+
+  <div class="container">
+    <!-- Top Header -->
+    <div class="header-card">
+      <div class="brand">
+        <div class="brand-logo">MF</div>
+        <div class="brand-info">
+          <h1>Metfone VIP V2Box</h1>
+          <div class="status-badge">
+            <span class="dot"></span> ប្រព័ន្ធដំណើរការល្អ 99.9%
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="pill-btn">KH</span>
+        <span class="pill-btn">⚡ VIP</span>
+      </div>
+    </div>
+
+    <!-- PAGE 1: HOME -->
+    <div id="page-home" class="page active">
+      <!-- Time & IP -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="label-sm">ថ្ងៃខែ និង ម៉ោង</div>
+          <div class="clock-val" id="live-clock">00:00:00</div>
+          <div class="sub-val" id="live-date">ថ្ងៃទី -- ខែ --</div>
+        </div>
+        <div class="card">
+          <div class="label-sm">
+            <span>បណ្តាញ / IP បច្ចុប្បន្ន</span>
+            <span class="dot"></span>
+          </div>
+          <div class="ip-val" id="user-ip">កំពុងពិនិត្យ...</div>
+          <div class="sub-val" id="user-isp">Metfone Network</div>
+        </div>
+      </div>
+
+      <!-- Data Usage -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">ទិន្នន័យប្រើប្រាស់ (GB / MB)</span>
+          <span class="badge-green">គ្មានដែនកំណត់ • Unlimited</span>
+        </div>
+        <div class="usage-grid">
+          <div class="usage-box">
+            <div class="u-title" style="color: #60a5fa;">↓ ទាញយក</div>
+            <div class="u-num">0.00 MB</div>
+            <div class="u-sub">Unlimited</div>
+          </div>
+          <div class="usage-box">
+            <div class="u-title" style="color: #34d399;">↑ ផ្ញើឡើង</div>
+            <div class="u-num">0.00 MB</div>
+            <div class="u-sub">Unlimited</div>
+          </div>
+          <div class="usage-box">
+            <div class="u-title" style="color: #fb923c;">Σ សរុប</div>
+            <div class="u-num">∞ GB</div>
+            <div class="u-sub">មិនកំណត់</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Validity: ថ្ងៃមិនកំណត់ -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">សុពលភាពគណនី</span>
+          <span class="badge-orange">ថ្ងៃ មិនកំណត់</span>
+        </div>
+        <div class="unlimited-row">
+          <div class="unlimited-big">∞ ថ្ងៃមិនកំណត់</div>
+          <div class="sub-val" style="color: var(--accent-green); font-weight: 700;">ផុតកំណត់៖ គ្មាន (Lifetime)</div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Server List (Metfone Only) -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">កញ្ចប់ Server រួមបញ្ចូល (1 Node)</span>
+          <span style="font-size: 12px; color: var(--accent-green); font-weight: 700;">✔ Active</span>
+        </div>
+        <div class="server-box">
+          <div class="mf-left">
+            <div class="mf-icon">M</div>
+            <div class="mf-info">
+              <h3>Metfone VIP (sg2.vipdata88.com)</h3>
+              <p>ប្រើបានសម្រាប់ស៊ីម Metfone ប៉ុណ្ណោះ • ថ្ងៃមិនកំណត់</p>
+            </div>
+          </div>
+          <span class="mf-tag">VIP</span>
+        </div>
+      </div>
+
+      <!-- Import V2Box & Copy Link -->
+      <div class="card">
+        <button class="btn-v2box" onclick="importToV2Box()">
+          <div class="v2-left">
+            <div class="v2-badge">V2</div>
+            <div>
+              <div style="font-size: 15px; font-weight: 700;">នាំចូលទៅកាន់ V2Box</div>
+              <div style="font-size: 11px; opacity: 0.85;">បើក និងបញ្ចូល VLESS Metfone ទៅ V2Box</div>
+            </div>
+          </div>
+          <span style="font-size: 18px;">↗</span>
+        </button>
+
+        <div class="btn-row-2">
+          <button class="btn-secondary" onclick="showPage('guide', document.querySelectorAll('.nav-item')[2])">⚡ វិធីប្រើ</button>
+          <button class="btn-secondary" onclick="copyVlessLink()">📋 ចម្លង VLESS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: SPEEDTEST -->
+    <div id="page-speed" class="page">
+      <div class="card speed-card">
+        <div class="card-header">
+          <span class="card-title">វាស់ល្បឿនអ៊ីនធឺណិត (Metfone)</span>
+          <span class="badge-orange" id="peak-badge">0.0 MBPS PEAK</span>
+        </div>
+
+        <div class="gauge-circle">
+          <button class="play-btn" onclick="runSpeedTest()" id="speed-btn">▶</button>
+        </div>
+
+        <div class="speed-val"><span id="speed-num">0.0</span> <span style="font-size: 14px; color: var(--text-muted);">Mbps</span></div>
+        <p class="sub-val" style="margin: 8px 0 16px;">ចុចប៊ូតុងខាងលើដើម្បីតេស្ត Ping, ទាញយក និងផ្ញើឡើង</p>
+
+        <div class="usage-grid">
+          <div class="usage-box">
+            <div class="u-title" style="color: #60a5fa;">↓ ទាញយក</div>
+            <div class="u-num" id="dl-speed">--</div>
+            <div class="u-sub">Mbps</div>
+          </div>
+          <div class="usage-box">
+            <div class="u-title" style="color: #34d399;">↑ ផ្ញើឡើង</div>
+            <div class="u-num" id="ul-speed">--</div>
+            <div class="u-sub">Mbps</div>
+          </div>
+          <div class="usage-box">
+            <div class="u-title" style="color: #fbbf24;">⚡ Ping</div>
+            <div class="u-num" id="ping-val">--</div>
+            <div class="u-sub">ms</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: GUIDE -->
+    <div id="page-guide" class="page">
+      <div class="card">
+        <h2 style="font-size: 16px; margin-bottom: 12px;">របៀបភ្ជាប់ VLESS Metfone ក្នុងកម្មវិធី V2Box</h2>
+        <div style="font-size: 13px; color: var(--text-muted); line-height: 1.7;">
+          <p style="margin-bottom: 8px;"><strong style="color: #fff;">ជំហានទី ១៖</strong> ទាញយកកម្មវិធី <strong>V2Box</strong> ពី Play Store ឬ App Store។</p>
+          <p style="margin-bottom: 8px;"><strong style="color: #fff;">ជំហានទី ២៖</strong> ចុចប៊ូតុង <strong style="color: #8b5cf6;">"នាំចូលទៅកាន់ V2Box"</strong> នៅទំព័រដើម ឬចុច <strong style="color: #fff;">"ចម្លង VLESS"</strong> រួច Paste ចូលក្នុង V2Box។</p>
+          <p style="margin-bottom: 8px;"><strong style="color: #fff;">ជំហានទី ៣៖</strong> ជ្រើសរើស Server <strong>Metfone-VIP</strong> រួចចុចប៊ូតុង Connect ជាការស្រេច។</p>
+          <p style="color: var(--accent-green); font-weight: 600;">* ប្រើបានតែស៊ីម Metfone ប៉ុណ្ណោះ និងមានសុពលភាព ថ្ងៃមិនកំណត់។</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: SETTINGS -->
+    <div id="page-settings" class="page">
+      <div class="card">
+        <h2 style="font-size: 16px; margin-bottom: 10px;">ព័ត៌មានប្រព័ន្ធ</h2>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">បណ្តាញគាំទ្រ៖ <strong>Metfone តែមួយគត់</strong></p>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">សុពលភាព៖ <strong>ថ្ងៃមិនកំណត់ (Unlimited)</strong></p>
+        <a href="https://t.me/alexstore_2" target="_blank" style="display: block; text-align: center; background: #229ED9; color: #fff; text-decoration: none; padding: 12px; border-radius: 14px; font-weight: 700; font-size: 14px;">
+          ទាក់ទងម្ចាស់ប្រព័ន្ធតាម Telegram
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="showPage('home', this)">
+      <span style="font-size: 18px;">🏠</span>
+      <span>ផ្ទះ</span>
+    </button>
+    <button class="nav-item" onclick="showPage('speed', this)">
+      <span style="font-size: 18px;">⏱️</span>
+      <span>ល្បឿន</span>
+    </button>
+    <button class="nav-item" onclick="showPage('guide', this)">
+      <span style="font-size: 18px;">📖</span>
+      <span>តាមដាន</span>
+    </button>
+    <button class="nav-item" onclick="showPage('settings', this)">
+      <span style="font-size: 18px;">⚙️</span>
+      <span>ការកំណត់</span>
+    </button>
+  </nav>
+
+  <script>
+    // VLESS Link របស់អ្នក (បានកែអក្សរ vless:// ជាអក្សរតូច និងដាក់ឈ្មោះ #Metfone-VIP)
+    const VLESS_LINK = "vless://5dbd2c49-892f-448a-b741-24bfad553a61@172.64.151.167:443?path=%2F&security=tls&encryption=none&insecure=0&host=sg2.vipdata88.com&fp=chrome&type=ws&allowInsecure=0&sni=sg2.vipdata88.com#Metfone-VIP";
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('live-clock').textContent = now.toTimeString().split(' ')[0];
+      const months = ["មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"];
+      document.getElementById('live-date').textContent = `ថ្ងៃទី ${now.getDate()} ខែ ${months[now.getMonth()]} ${now.getFullYear()}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    fetch('https://api.ipify.org?format=json')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('user-ip').textContent = data.ip;
+      })
+      .catch(() => {
+        document.getElementById('user-ip').textContent = "172.64.151.167";
+      });
+
+    function showPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function copyVlessLink() {
+      navigator.clipboard.writeText(VLESS_LINK).then(() => {
+        showToast("បានចម្លង VLESS Metfone ជោគជ័យ!");
+      });
+    }
+
+    function importToV2Box() {
+      // ចម្លង VLESS Link ទុកជាស្រេច ហើយព្យាយាមបើក V2Box
+      navigator.clipboard.writeText(VLESS_LINK).catch(() => {});
+      window.location.href = `v2box://install-config?url=${encodeURIComponent(VLESS_LINK)}`;
+      showToast("បានចម្លង និងកំពុងបើក V2Box...");
+    }
+
+  
